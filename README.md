@@ -59,6 +59,8 @@ For a single project instead, use `.claude/skills/humanizer` in the repo root. S
 
 **claude.ai.** Download [`humanizer.skill`](https://github.com/bhushanasati25/humanizer/releases/latest/download/humanizer.skill) from the latest release and upload it in your skill settings. Building it yourself works too: zip the repo contents and rename the archive to `humanizer.skill`.
 
+**ChatGPT, or any model without skill support.** [`PROMPT.md`](PROMPT.md) is the skill compressed to fit an instructions field. Paste the block into custom instructions or a system prompt. It carries the method and the high-signal tells; the full catalog stays behind in `references/tells.md`, so it catches less than the skill proper.
+
 ## Checking a draft
 
 `scripts/tell_check.py` flags the mechanical tells with line numbers. Stdlib only, no install, Python 3.9+.
