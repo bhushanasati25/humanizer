@@ -18,6 +18,25 @@ Five-step pass:
 4. Vary sentence rhythm
 5. Check that consecutive paragraphs don't open the same way
 
+Applied to a typical AI-drafted project description:
+
+```text
+This project is not just a caching layer, it's a comprehensive solution
+designed to seamlessly enhance your application's performance. It plays a
+crucial role in reducing latency and boasts a robust, cutting-edge
+architecture. Whether you're a startup or an enterprise, it empowers your
+team to unlock significant performance gains.
+```
+
+```text
+An in-process cache for Postgres query results. It memoizes reads behind
+a TTL and invalidates on write, which removes the round trip that
+dominated request time. Built for one workload: read-heavy dashboards
+that tolerate thirty seconds of staleness.
+```
+
+The first paragraph could describe any caching project ever written. The second could only describe this one. That substitution test is the whole method; the phrase cleanup is just what's left over.
+
 ## What it won't do
 
 Two failure modes are ruled out explicitly.
