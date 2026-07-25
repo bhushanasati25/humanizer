@@ -87,7 +87,7 @@ Exit code is 1 on any high-severity finding, which makes it usable as a pre-comm
 ```yaml
 repos:
   - repo: https://github.com/bhushanasati25/humanizer
-    rev: v0.1.0
+    rev: v0.1.1
     hooks:
       - id: tell-check
 ```
