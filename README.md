@@ -1,5 +1,7 @@
 # humanizer
 
+[![ci](https://github.com/bhushanasati25/humanizer/actions/workflows/ci.yml/badge.svg)](https://github.com/bhushanasati25/humanizer/actions/workflows/ci.yml)
+
 A Claude Agent Skill that strips AI writing tells out of prose.
 
 Most "humanizer" prompts are banned-word filters. They swap out `delve`, delete a few em dashes, and hand back text that dodges the checklist while still reading hollow. This one works in a different order: cut what isn't load-bearing, replace vague claims with specifics, and only then fix the verbal habits. The deepest tell isn't vocabulary, it's a sentence that would still be true if the topic were something else.
