@@ -38,7 +38,7 @@ git clone https://github.com/bhushanasati25/humanizer.git ~/.claude/skills/human
 
 For a single project instead, use `.claude/skills/humanizer` in the repo root. Start a new session and type `/humanizer` to confirm it loaded; every installed skill gets a slash command named after its folder.
 
-**claude.ai.** Zip the `SKILL.md` and `references/` directory, rename the archive to `humanizer.skill`, and upload it in your skill settings.
+**claude.ai.** Download [`humanizer.skill`](https://github.com/bhushanasati25/humanizer/releases/latest/download/humanizer.skill) from the latest release and upload it in your skill settings. Building it yourself works too: zip the repo contents and rename the archive to `humanizer.skill`.
 
 ## Checking a draft
 
