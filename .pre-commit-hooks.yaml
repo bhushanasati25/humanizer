@@ -1,0 +1,6 @@
+- id: tell-check
+  name: tell_check (AI writing tells)
+  description: Flag mechanical AI writing tells in prose files.
+  entry: scripts/tell_check.py
+  language: script
+  files: '\.(md|markdown|txt)$'

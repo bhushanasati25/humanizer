@@ -63,7 +63,15 @@ Sample output:
 
 Beyond phrase matching it computes three things that are hard to see by eye: sentence-length variance, repeated paragraph openers, and em-dash density. Fenced code blocks, inline code, and URLs are masked before scanning, so a variable named `robust` won't trip the puffery rule.
 
-Exit code is 1 on any high-severity finding, which makes it usable as a pre-commit hook or a CI step.
+Exit code is 1 on any high-severity finding, which makes it usable as a pre-commit hook or a CI step. With the [pre-commit](https://pre-commit.com) framework, that's:
+
+```yaml
+repos:
+  - repo: https://github.com/bhushanasati25/humanizer
+    rev: v0.1.0
+    hooks:
+      - id: tell-check
+```
 
 Known limitation: it has no way to tell that a phrase is quoted as an example rather than used. Running it on `SKILL.md` or `references/tells.md` produces dozens of findings, all of them correct and all of them irrelevant.
 
