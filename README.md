@@ -34,7 +34,7 @@ It also won't make claims true. On a resume or an application, tighter phrasing 
 git clone https://github.com/bhushanasati25/humanizer.git ~/.claude/skills/humanizer
 ```
 
-For a single project instead, use `.claude/skills/humanizer` in the repo root. Start a new session and run `/skills` to confirm it loaded.
+For a single project instead, use `.claude/skills/humanizer` in the repo root. Start a new session and type `/humanizer` to confirm it loaded; every installed skill gets a slash command named after its folder.
 
 **claude.ai.** Zip the `SKILL.md` and `references/` directory, rename the archive to `humanizer.skill`, and upload it in your skill settings.
 
