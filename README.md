@@ -103,7 +103,7 @@ humanizer/
 │   └── tells.md                # full catalog by category, with before/after rewrites
 └── scripts/
     ├── tell_check.py           # linter
-    └── test_tell_check.py      # 21 tests, stdlib unittest
+    └── test_tell_check.py      # 23 tests, stdlib unittest
 ```
 
 `SKILL.md` loads whenever the skill triggers. `references/tells.md` loads only when a thorough edit pass calls for it, which keeps the always-on context cost small.

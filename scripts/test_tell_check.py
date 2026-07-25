@@ -40,6 +40,12 @@ class TestDetection(unittest.TestCase):
     def test_filler_transition_at_sentence_start(self):
         self.assertIn("filler-transition", rules("It broke. Moreover, it broke again."))
 
+    def test_filler_transition_opening_a_paragraph_after_a_heading(self):
+        # Headings don't end in sentence punctuation, so the lookbehind
+        # alone never fires here; the line anchor has to catch it.
+        md = "## Results\n\nMoreover, the cache helped.\n"
+        self.assertIn("filler-transition", rules(md))
+
     def test_significance_tail(self):
         self.assertIn(
             "significance-tail",
@@ -98,6 +104,11 @@ class TestFalsePositives(unittest.TestCase):
 
     def test_short_text_skips_density_heuristics(self):
         self.assertNotIn("rule-of-three", rules("Fast, cheap, and good."))
+
+    def test_em_dashes_in_code_blocks_are_not_counted(self):
+        prose = "word " * 210 + "end.\n"
+        code = "```\n" + ("x — y — z\n" * 30) + "```\n"
+        self.assertNotIn("em-dash-density", rules(prose + "\n" + code))
 
 
 class TestExitBehavior(unittest.TestCase):

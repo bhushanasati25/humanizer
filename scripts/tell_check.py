@@ -73,6 +73,7 @@ RULES: list[tuple[str, str, re.Pattern, str]] = [
         re.compile(
             r"(?:^|(?<=[.!?]\s))\s*(?:Moreover|Furthermore|Additionally|In conclusion"
             r"|In summary|To sum up|All in all|In essence|Ultimately|Notably|Importantly)\b",
+            re.M,
         ),
         "Spacer, not a transition. Cut it or replace with a real logical connective.",
     ),
@@ -239,9 +240,12 @@ def prose_blocks(lines: list[str]) -> list[str]:
     return paras
 
 
-def scan_structure(lines: list[str], text: str) -> list[Finding]:
+def scan_structure(lines: list[str]) -> list[Finding]:
     findings = []
     paras = prose_blocks(lines)
+    # Density metrics run on the same masked view as the phrase rules, so
+    # em dashes and words inside code blocks never enter the ratios.
+    prose_text = "\n".join(mask(ln) for ln in lines)
 
     sentences = [s for p in paras for s in SENT_SPLIT.split(p) if len(s.split()) > 2]
     if len(sentences) >= 8:
@@ -268,9 +272,9 @@ def scan_structure(lines: list[str], text: str) -> list[Finding]:
                             "Vary how paragraphs begin.")
                 )
 
-    words = len(text.split())
+    words = len(prose_text.split())
     if words >= 200:
-        per_k = text.count("\u2014") / (words / 1000)
+        per_k = prose_text.count("\u2014") / (words / 1000)
         if per_k > 4:
             findings.append(
                 Finding(0, LOW, "em-dash-density", f"{per_k:.1f} per 1000 words",
@@ -287,7 +291,7 @@ def scan_structure(lines: list[str], text: str) -> list[Finding]:
 
 def check(path: str, text: str) -> list[Finding]:
     lines = strip_fences(text.splitlines())
-    findings = scan_lines(lines) + scan_structure(lines, text)
+    findings = scan_lines(lines) + scan_structure(lines)
     return sorted(findings, key=lambda f: (f.line, f.rule))
 
 
